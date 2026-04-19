@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     BEHAVIORAL_MONITORING_URL: str = "http://behavioral-monitoring:8004"
     IDENTITY_PROVIDER_URL: str = "http://identity-provider:8005"
     ACTIVE_LEARNING_URL: str = "http://active-learning:8006"
+    WORKFLOW_SERVICE_URL: str = "http://kafka-worker:8007"
 
     # Request timeout for proxied calls (seconds).
     PROXY_TIMEOUT: float = 60.0
@@ -54,6 +55,10 @@ SERVICE_ROUTES: list[tuple[str, str]] = [
     ("/api/conversion", settings.IMAGE_PROCESSING_URL),
     ("/conversion", settings.IMAGE_PROCESSING_URL),
     ("/dzi", settings.IMAGE_PROCESSING_URL),
+
+    # HDT-Kafka-Worker (Feedback Workflow Producer) — 4 task endpoints
+    ("/chatbotTask", settings.WORKFLOW_SERVICE_URL),
+    ("/feedbackTask", settings.WORKFLOW_SERVICE_URL),
 
     # HDT-Active-Learning — more specific annotation sub-paths must come before
     # the generic /models/annotation prefix so they are matched first.
@@ -97,4 +102,6 @@ PUBLIC_PATHS: list[str] = [
     # Allow `hipa-converter` pooling worker to call conversion endpoints using Basic Auth
     # (it does not have a Bearer token / Identity Provider).
     "/conversion",
+    # Workflow service health check is public
+    "/chatbotTask/health",
 ]
